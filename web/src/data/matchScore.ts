@@ -57,7 +57,7 @@ export function calculateMatchScore(p: Property, profile: Partial<UserProfile>) 
   const verFactor = p.verified ? 1 : p.passedChecks > 0 ? 0.35 : 0;
   score += verWeight * verFactor;
   if (p.verified) {
-    reasons.push({ ok: true, text: "StaySure verified listing" });
+    reasons.push({ ok: true, text: "StaySho verified listing" });
   }
 
   // Preferred-facility coverage — 18 points

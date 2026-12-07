@@ -1884,7 +1884,8 @@
 .cmp-priority-footer span:first-child { display: inline-flex; align-items: center; gap: 4px; color: #b36b00; }
 .cmp-priority-actions { display: flex; gap: 8px; padding-top: 5px; margin-top: auto; }
 .cmp-priority-actions button, .cmp-priority-actions a { display: inline-flex; justify-content: center; align-items: center; gap: 5px; flex: 1; min-height: 36px; border: 1px solid var(--line-2); border-radius: 9px; background: white; color: var(--navy); font: inherit; font-size: 11px; font-weight: 800; text-decoration: none; cursor: pointer; }
-.cmp-priority-actions a { background: var(--green); border-color: var(--green); color: white; }
+.cmp-priority-actions a,
+.cmp-priority-actions .cmp-priority-apply { background: var(--green); border-color: var(--green); color: white; }
 .cmp-priority-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; border-style: dashed; color: var(--ink-2); cursor: pointer; min-height: 368px; }
 .cmp-priority-empty strong { color: var(--navy); font-size: 15px; }
 .cmp-priority-empty span { font-size: 11px; }

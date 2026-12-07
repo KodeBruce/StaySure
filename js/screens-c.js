@@ -169,11 +169,11 @@
       body = '<h2 class="h-card mb-14">Submit your application</h2>' +
         '<div class="submit-summary">' +
         '<div class="submit-row"><span>' + S.esc(p.name) + '</span><b class="num">' + D.rand(p.price) + "/month</b></div>" +
-        '<div class="submit-row"><span>Application fee</span><b class="txt-green">Free on StaySure</b></div>' +
+        '<div class="submit-row"><span>Application fee</span><b class="txt-green">Free on StaySho</b></div>' +
         '<div class="submit-row"><span>Documents attached</span><b>' + Object.keys(d.docs).length + " of " + DOCS.length + "</b></div>" +
         "</div>" +
         '<label class="check mt-18"><input type="checkbox" data-consent' + (d.consent ? " checked" : "") + " />" +
-        "<span>I confirm the information is accurate and consent to StaySure sharing it with this provider for the purpose of my application. I understand this prototype stores nothing on a server.</span></label>" +
+        "<span>I confirm the information is accurate and consent to StaySho sharing it with this provider for the purpose of my application. I understand this prototype stores nothing on a server.</span></label>" +
         (missingDoc.length
           ? '<div class="mt-14">' + S.note("Documents still missing: " +
             missingDoc.map(function (x) { return S.esc(x.label); }).join(", ") + ".", "amber", "alert") + "</div>"
@@ -595,7 +595,7 @@
           const sheet = S.openSheet({
             title: "Reset demo data?",
             sub: "This clears your saved properties, applications and preferences on this device.",
-            body: S.note("This is a demo control. Reset only affects data this prototype stored in your browser for StaySure.", "amber", "alert"),
+            body: S.note("This is a demo control. Reset only affects data this prototype stored in your browser for StaySho.", "amber", "alert"),
             foot: '<button class="btn btn--ghost" type="button" data-sheet-close>Cancel</button>' +
               '<button class="btn btn--danger grow" type="button" data-confirm-reset>Reset demo</button>'
           });
@@ -728,14 +728,14 @@
     return {
       title: "Provider dashboard",
       html: '<div class="provider-bar"><div class="wrap provider-bar-inner">' +
-        '<span class="pill pill--solid">StaySure Provider</span>' +
+        '<span class="pill pill--solid">StaySho Provider</span>' +
         '<span class="small provider-acct">Braam Student Living (Pty) Ltd</span>' +
         '<a class="btn btn--quiet provider-switch" href="#/dashboard">' + S.icon("user", 14) + "Student view</a>" +
         "</div></div>" +
 
         '<div class="wrap">' +
         '<div class="row row--between row--wrap provider-head">' +
-        '<div><h1 class="h-page">StaySure Provider</h1>' +
+        '<div><h1 class="h-page">StaySho Provider</h1>' +
         '<p class="sub mt-6">Manage listings, verification and applications for your properties.</p></div>' +
         '<div class="row row--wrap">' +
         '<button class="btn btn--ghost btn--sm" type="button" data-manage-apps>' + S.icon("file", 15) + "Manage Applications</button>" +
@@ -930,7 +930,7 @@
 
     const sheet = S.openSheet({
       title: "Add a property",
-      sub: "Three quick steps to list your accommodation on StaySure",
+      sub: "Three quick steps to list your accommodation on StaySho",
       body: "",
       foot: '<button class="btn btn--ghost" type="button" data-add-prev>Back</button>' +
         '<button class="btn btn--green grow" type="button" data-add-next>Continue</button>'
@@ -1095,7 +1095,7 @@
     return {
       title: "Property verification",
       html: '<div class="provider-bar"><div class="wrap provider-bar-inner">' +
-        '<span class="pill pill--solid">StaySure Provider</span>' +
+        '<span class="pill pill--solid">StaySho Provider</span>' +
         '<span class="small provider-acct">Braam Student Living (Pty) Ltd</span>' +
         '<a class="btn btn--quiet provider-switch" href="#/dashboard">' + S.icon("user", 14) + "Student view</a>" +
         "</div></div>" +

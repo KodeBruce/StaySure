@@ -49,7 +49,7 @@
     const instructions = dialog.querySelector('[data-install-instructions]');
     instructions.textContent = isIos()
       ? 'In Safari, tap Share, then Add to Home Screen.'
-      : 'Open your browser menu and choose Install StaySure or Add to Home Screen.';
+      : 'Open your browser menu and choose Install StaySho or Add to Home Screen.';
     instructions.hidden = false;
     dialog.querySelector('[data-install-action]').textContent = 'Got it';
     dialog.querySelector('[data-install-action]').dataset.installDone = 'true';
@@ -70,9 +70,9 @@
     dialog.innerHTML = '<section class="install-dialog" role="dialog" aria-modal="true" aria-labelledby="install-dialog-title" aria-describedby="install-dialog-description">' +
       '<button class="install-dialog-close" type="button" aria-label="Close install dialog" data-install-close>×</button>' +
       '<div class="install-dialog-icon"><img src="/icons/icon-192.png" alt="" width="58" height="58"></div>' +
-      '<span class="install-dialog-eyebrow">STAYSURE ON YOUR PHONE</span>' +
+      '<span class="install-dialog-eyebrow">STAYSHO ON YOUR PHONE</span>' +
       '<h2 id="install-dialog-title">Find your next home, faster.</h2>' +
-      '<p id="install-dialog-description">Add StaySure to your home screen for quick access to accommodation, saved places and applications.</p>' +
+      '<p id="install-dialog-description">Add StaySho to your home screen for quick access to accommodation, saved places and applications.</p>' +
       '<p class="install-dialog-instructions" data-install-instructions hidden></p>' +
       '<div class="install-dialog-actions"><button class="install-dialog-primary" type="button" data-install-action>Install app</button>' +
       '<button class="install-dialog-later" type="button" data-install-close>Maybe later</button></div>' +

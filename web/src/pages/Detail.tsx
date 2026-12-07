@@ -7,6 +7,7 @@ import { useCompare } from '../context/CompareContext';
 import { calculateMatchScore, formatRand, formatKm } from '../data/matchScore';
 import { ScoreRing } from '../components/ScoreRing';
 import { StudentReviews } from '../components/StudentReviews';
+import { openApplyComingSoon } from '../components/ApplyComingSoonSheet';
 import { Check, Plus, Heart } from 'lucide-react';
 
 export const Detail: React.FC = () => {
@@ -116,7 +117,7 @@ export const Detail: React.FC = () => {
                   {/* Header */}
                   <div style={{ marginBottom: '24px' }}>
                     <div className="row" style={{ gap: '8px', marginBottom: '8px' }}>
-                      {property.verified && <span className="pill pill--green">StaySure Verified ✓</span>}
+                      {property.verified && <span className="pill pill--green">StaySho Verified ✓</span>}
                       {property.nsfas && <span className="pill pill--navy">NSFAS Compatible</span>}
                       <span className="pill pill--ghost">{property.type}</span>
                     </div>
@@ -213,13 +214,14 @@ export const Detail: React.FC = () => {
                       </ul>
                     </div>
 
-                    <Link
-                      to={`/apply/${property.id}`}
+                    <button
+                      type="button"
+                      onClick={() => openApplyComingSoon(property.name)}
                       className="btn btn--green"
-                      style={{ width: '100%', textAlign: 'center', textDecoration: 'none', padding: '14px 0', fontSize: '16px', marginBottom: '10px' }}
+                      style={{ width: '100%', textAlign: 'center', justifyContent: 'center', padding: '14px 0', fontSize: '16px', marginBottom: '10px' }}
                     >
                       Apply Now
-                    </Link>
+                    </button>
                     <button
                       className="btn btn--ghost"
                       style={{ width: '100%' }}

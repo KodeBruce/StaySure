@@ -4,6 +4,7 @@ import { useCompare } from '../context/CompareContext';
 import { getPropertyById } from '../services/propertyService';
 import { Property } from '../types';
 import { formatRand, formatKm } from '../data/matchScore';
+import { openApplyComingSoon } from '../components/ApplyComingSoonSheet';
 import {
   CheckCircle2, Clock, MapPin, ShieldCheck, Banknote,
   BedDouble, Zap, X, ArrowRight, Star, Info,
@@ -178,9 +179,13 @@ export const Compare: React.FC = () => {
                         <Link to={`/detail/${p.id}`} className="btn btn--ghost btn--sm cmp-btn-detail">
                           View details
                         </Link>
-                        <Link to={`/apply/${p.id}`} className="btn btn--green btn--sm cmp-btn-apply">
+                        <button
+                          type="button"
+                          onClick={() => openApplyComingSoon(p.name)}
+                          className="btn btn--green btn--sm cmp-btn-apply"
+                        >
                           Apply <ArrowRight size={13} />
-                        </Link>
+                        </button>
                       </div>
                     ))}
 

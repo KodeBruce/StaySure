@@ -76,7 +76,7 @@
     { key: "location", title: "Location verified", note: "Physical address confirmed on site and distance to Wits measured." },
     { key: "accreditation", title: "Accreditation / funding status displayed", note: "Accreditation and funding compatibility recorded as reported, shown as indicative." },
     { key: "availability", title: "Availability recently confirmed", note: "Provider confirmed available beds within the last 30 days." },
-    { key: "images", title: "Images and property information reviewed", note: "Listing photos reviewed by the StaySure team for accuracy and recency." }
+    { key: "images", title: "Images and property information reviewed", note: "Listing photos reviewed by the StaySho team for accuracy and recency." }
   ];
 
   const baseChecks = function (verified, dates) {
@@ -293,7 +293,7 @@
       nsfas: true,
       lastVerified: null,
       facilities: ["wifi", "laundry", "furnished"],
-      about: "Budget shared rooms in a family home in Westdene, with a shared kitchen and bathroom. The listing has not completed StaySure verification, so details have not been independently checked yet.",
+      about: "Budget shared rooms in a family home in Westdene, with a shared kitchen and bathroom. The listing has not completed StaySho verification, so details have not been independently checked yet.",
       security: ["Locked gate", "Owner lives on the property"],
       reviews: [
         { name: "Lucky M.", stars: 4, date: "March 2026", text: "Very cheap and the owner is friendly. You must take a taxi to campus, and the room is small for two people." }
@@ -457,7 +457,7 @@
     const verWeight = has("safety") ? 18 : 14;
     const verFactor = p.verified === "verified" ? 1 : p.verified === "pending" ? 0.35 : 0;
     score += verWeight * verFactor;
-    if (p.verified === "verified") reasons.push({ ok: true, text: "StaySure verified listing" });
+    if (p.verified === "verified") reasons.push({ ok: true, text: "StaySho verified listing" });
 
     /* Preferred-facility coverage — 18 points */
     const wantedFacilities = pri.filter(function (k) {
@@ -571,7 +571,7 @@
     const cheap = scored.slice().sort(function (a, b) { return a.p.price - b.p.price; })[0];
     const close = scored.slice().sort(function (a, b) { return a.p.distanceKm - b.p.distanceKm; })[0];
     return [
-      { label: "Best overall match", p: best.p, detail: best.m.score + "% StaySure match score", tone: "green" },
+      { label: "Best overall match", p: best.p, detail: best.m.score + "% StaySho match score", tone: "green" },
       { label: "Best match for your budget", p: cheap.p, detail: rand(cheap.p.price) + "/month", tone: "navy" },
       { label: "Closest to campus", p: close.p, detail: km(close.p.distanceKm) + " from Wits", tone: "navy" }
     ];

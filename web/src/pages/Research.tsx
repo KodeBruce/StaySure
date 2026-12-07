@@ -25,6 +25,7 @@ import './research.css';
 import { INITIAL_PROPERTIES } from '../data/mockData';
 import { MapPropertySheet } from './ResearchMapSearch';
 import { PropertySocialLinks } from '../components/PropertySocialLinks';
+import { openApplyComingSoon } from '../components/ApplyComingSoonSheet';
 
 type ResearchProperty = (typeof records)[number];
 type CompareFocus = 'price' | 'distance' | 'transport' | 'room' | 'wifi' | 'furniture' | 'study' | 'security' | 'rating';
@@ -34,7 +35,7 @@ function convertMockToResearchProperty(p: (typeof INITIAL_PROPERTIES)[number]): 
   return {
     id: p.id,
     name: p.name,
-    provider: 'StaySure Verified Partner',
+    provider: 'StaySho Verified Partner',
     address: `${p.walkMin} min walk to campus`,
     locality: `${p.area}, Johannesburg`,
     region: 'Central Johannesburg',
@@ -44,9 +45,9 @@ function convertMockToResearchProperty(p: (typeof INITIAL_PROPERTIES)[number]): 
     coordinateStatus: 'Verified campus zone',
     coordinatePrecision: 'High',
     coordinateNotes: 'Verified student precinct',
-    coordinateSource: 'StaySure Provider Verification',
+    coordinateSource: 'StaySho Provider Verification',
     website: '',
-    contact: 'StaySure Helpdesk',
+    contact: 'StaySho Helpdesk',
     advertisedPrice: `R${p.price.toLocaleString()} per month. ${p.nsfas ? 'NSFAS accredited rates applicable.' : 'Private rate.'}`,
     pricePeriod: 'Academic Year 2026/27',
     rooms: `${p.beds} beds available, ${p.available} remaining. ${p.type}.`,
@@ -444,14 +445,15 @@ export function ResearchDetail() {
           </Link>
         )}
 
-        {/* Apply now link */}
-        <Link
-          to={`/apply/${item.id}`}
+        {/* Apply now */}
+        <button
+          type="button"
+          onClick={() => openApplyComingSoon(item.name)}
           className="btn btn--green btn--sm"
           style={{ height: '34px', padding: '0 14px', fontSize: '12.5px', borderRadius: '8px', marginLeft: '6px' }}
         >
           Apply now →
-        </Link>
+        </button>
       </div>
     </div>
 
@@ -1115,7 +1117,7 @@ export function ResearchCompare() {
                       <div className="cmp-priority-result"><small>{focusLabels[compareBy]}</small><strong>{value}</strong><span>{detail}</span></div>
                       {compareBy === 'rating' && getPropertyReviews(item.id, item.name, item.locality).reviews[0] && <p className="cmp-priority-review">“{getPropertyReviews(item.id, item.name, item.locality).reviews[0].text}”</p>}
                       {compareBy !== 'rating' && <div className="cmp-priority-footer"><span><Star size={12} fill="currentColor" /> {getPropertyReviews(item.id, item.name, item.locality).ratingFormatted}</span>{match > 0 && <span>{match}% preference fit</span>}</div>}
-                      <div className="cmp-priority-actions"><button type="button" onClick={() => setDetailId(item.id)}>Details</button><Link to={'/apply/' + item.id}>Apply now <ArrowRight size={14} /></Link></div>
+                      <div className="cmp-priority-actions"><button type="button" onClick={() => setDetailId(item.id)}>Details</button><button type="button" className="cmp-priority-apply" onClick={() => openApplyComingSoon(item.name)}>Apply now <ArrowRight size={14} /></button></div>
                       <PropertySocialLinks item={item} />
                     </div>
                   </article>

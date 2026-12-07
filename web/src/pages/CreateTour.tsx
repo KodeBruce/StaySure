@@ -117,7 +117,7 @@ export const CreateTour: React.FC = () => {
   return <div className="wrap capture-page">
     <Link to="/search" className="tiny tour-back">← Back to accommodation</Link>
     <h1>Create a 3D walkthrough</h1>
-    <p className="muted">Capture the real property, upload it here, and follow its generation status. StaySure reviews each result before students see it.</p>
+    <p className="muted">Capture the real property, upload it here, and follow its generation status. StaySho reviews each result before students see it.</p>
     <Link to="/provider/tours/demo" className="btn btn--navy" style={{ display: 'inline-block', textDecoration: 'none', marginTop: 8 }}>Try the step-by-step demo →</Link>
 
     <div className="capture-grid">
@@ -146,7 +146,7 @@ export const CreateTour: React.FC = () => {
             ariaLabel="Property"
           />
         </label>
-        {!properties.length && <p className="tiny muted">No properties are assigned to this account. A StaySure reviewer must set the listing’s provider ID first.</p>}
+        {!properties.length && <p className="tiny muted">No properties are assigned to this account. A StaySho reviewer must set the listing’s provider ID first.</p>}
         <fieldset className="capture-mode"><legend>Capture format</legend>
           <label><input type="radio" checked={mode === 'video'} onChange={() => { setMode('video'); setFiles([]); }} /> Video</label>
           <label><input type="radio" checked={mode === 'images'} onChange={() => { setMode('images'); setFiles([]); }} /> Photos</label>
@@ -164,7 +164,7 @@ export const CreateTour: React.FC = () => {
         <button className="btn btn--green" type="submit" disabled={submitting || !isFirebaseConfigured || !properties.length}>{submitting ? 'Checking and uploading…' : 'Upload and generate 3D tour'}</button>
       </form> : <section className="card card--pad">
         <h2>Ready to create a tour?</h2>
-        <p>{authLoading ? 'Checking your account…' : 'Use Sign In at the top of the app with a property provider account to upload a capture. StaySure reviewers can also create a tour.'}</p>
+        <p>{authLoading ? 'Checking your account…' : 'Use Sign In at the top of the app with a property provider account to upload a capture. StaySho reviewers can also create a tour.'}</p>
         {!isFirebaseConfigured && <p className="tiny muted">Uploads and 3D generation are temporarily unavailable. You can still use this capture guide to prepare your spaces.</p>}
       </section>}
     </div>
@@ -172,7 +172,7 @@ export const CreateTour: React.FC = () => {
     {canCreate && <section className="card card--pad capture-jobs"><h2>Your capture jobs</h2>
       {!jobs.length ? <p className="muted">No captures submitted yet.</p> : jobs.map(job => <div className="capture-job" key={job.id}><span>{properties.find(item => item.id === job.propertyId)?.name || job.propertyId}</span><b>{job.status}</b>{job.error && <small>{job.error}</small>}</div>)}
     </section>}
-    {role === 'admin' && <section className="card card--pad capture-jobs"><h2>Ready for StaySure review</h2>
+    {role === 'admin' && <section className="card card--pad capture-jobs"><h2>Ready for StaySho review</h2>
       {!reviewJobs.length ? <p className="muted">No generated tours awaiting review.</p> : reviewJobs.map(job => <div className="capture-job" key={job.id}>
         <span>{job.propertyId} · {job.spaces.join(', ')}</span>
         <div className="row" style={{ gap: 10 }}>

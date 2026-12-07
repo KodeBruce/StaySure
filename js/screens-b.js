@@ -69,7 +69,7 @@
 
         '<div class="detail-head">' +
         '<button class="verify-pill" type="button" data-verify-sheet="' + p.id + '">' + S.icon("shield", 15) +
-        (p.verified === "verified" ? "StaySure Verified" : p.verified === "pending" ? "Verification pending" : "Not yet verified") +
+        (p.verified === "verified" ? "StaySho Verified" : p.verified === "pending" ? "Verification pending" : "Not yet verified") +
         S.icon("chevronRight", 13) + "</button>" +
         '<div class="detail-typepills"><span class="pill pill--navy">' + S.esc(p.type) + "</span>" +
         '<span class="pill pill--grey">' + S.esc(p.area) + "</span>" +
@@ -93,7 +93,7 @@
         (funded ? '<div class="afford-fund"><span class="small strong">Funding compatibility</span>' +
           (fundOk ? '<span class="pill pill--green">Compatible ' + S.icon("check", 12) + "</span>" : '<span class="pill pill--amber">Not compatible</span>') +
           '<span class="pill pill--amber">Indicative</span></div>' +
-          '<p class="tiny muted mt-10">Compatibility reflects what the provider reported and what StaySure checked. It is not official NSFAS approval.</p>' : "") +
+          '<p class="tiny muted mt-10">Compatibility reflects what the provider reported and what StaySho checked. It is not official NSFAS approval.</p>' : "") +
         '<a class="btn btn--soft btn--full mt-18" href="#/afford/' + p.id + '">Check the full monthly cost ' + S.icon("arrowRight", 15) + "</a>" +
         "</section>" +
 
@@ -134,7 +134,7 @@
         '<ul class="safety-list">' + p.security.map(function (s2) {
           return '<li>' + S.icon("shield", 15) + S.esc(s2) + "</li>";
         }).join("") + "</ul>" +
-        '<div class="mt-14">' + S.note("StaySure does not rate crime levels or neighbourhood safety. These are provider-reported features that were checked during verification.", null, "info") + "</div>" +
+        '<div class="mt-14">' + S.note("StaySho does not rate crime levels or neighbourhood safety. These are provider-reported features that were checked during verification.", null, "info") + "</div>" +
         "</section>" +
 
         '<section class="card card--pad" aria-labelledby="rev-h">' +
@@ -164,7 +164,7 @@
         '<span class="price price--lg num">' + D.rand(p.price) + '</span><span class="per">/month</span>' +
         '<p class="tiny muted">' + S.esc(p.type) + " · " + p.available + " available</p>" +
         "</div>" + S.scoreRing(m.score, 54, 4, 15) + "</div>" +
-        '<p class="tiny muted mt-6">' + m.score + "% StaySure prototype match score</p>" +
+        '<p class="tiny muted mt-6">' + m.score + "% StaySho prototype match score</p>" +
         '<div class="side-pills">' +
         '<span class="pill ' + (over > 0 ? "pill--amber" : "pill--green") + '">' + (over > 0 ? D.rand(over) + " over budget" : "Within your budget") + "</span>" +
         (p.nsfas ? '<span class="pill pill--navy">NSFAS compatible</span>' : '<span class="pill pill--grey">Self-funded only</span>') +
@@ -196,7 +196,7 @@
         if (shareBtn) shareBtn.addEventListener("click", function () {
           const url = window.location.href;
           if (navigator.share) {
-            navigator.share({ title: p.name, text: p.name + " on StaySure", url: url }).catch(function () {});
+            navigator.share({ title: p.name, text: p.name + " on StaySho", url: url }).catch(function () {});
           } else if (navigator.clipboard) {
             navigator.clipboard.writeText(url).then(function () { S.toast("Link copied to clipboard"); }, function () { S.toast("Could not copy link"); });
           } else {
@@ -232,7 +232,7 @@
   function verificationBody(p) {
     return '<div class="vsheet-hero ' + (p.verified === "verified" ? "is-verified" : "is-pending") + '">' +
       '<span class="vsheet-ico">' + S.icon("shield", 28) + "</span>" +
-      "<div><b>" + (p.verified === "verified" ? "StaySure Verified" : p.verified === "pending" ? "Verification pending" : "Not yet verified") + "</b>" +
+      "<div><b>" + (p.verified === "verified" ? "StaySho Verified" : p.verified === "pending" ? "Verification pending" : "Not yet verified") + "</b>" +
       '<span class="small">Last verified: ' + S.longDate(p.lastVerified) + " · " + p.passedChecks + "/6 checks passed</span></div></div>" +
       '<ul class="vlist">' + p.checks.map(function (c) {
         return '<li class="vrow"><span class="v-ico ' + (c.passed ? "is-ok" : "is-pending") + '">' + S.icon(c.passed ? "check" : "clock", 16) + "</span>" +
@@ -246,7 +246,7 @@
     const sheet = S.openSheet({
       title: "Verification summary",
       sub: p.name,
-      body: verificationBody(p) + '<div class="mt-18">' + S.note("StaySure verification confirms identity, listing accuracy and availability. It is not a guarantee of quality, and funding compatibility is always indicative.", null, "info") + "</div>",
+      body: verificationBody(p) + '<div class="mt-18">' + S.note("StaySho verification confirms identity, listing accuracy and availability. It is not a guarantee of quality, and funding compatibility is always indicative.", null, "info") + "</div>",
       foot: '<a class="btn btn--ghost" href="#/verify/' + p.id + '">Full details</a>' +
         '<button class="btn grow" type="button" data-sheet-close>Done</button>'
     });
@@ -264,7 +264,7 @@
         S.backRow("Back to property", "#/detail/" + p.id) +
         '<div class="vpage-hero ' + (verified ? "is-verified" : "is-pending") + '">' +
         '<span class="vp-ico">' + S.icon("shield", 30) + "</span>" +
-        "<div><h1 class=\"h-page\">" + (verified ? "StaySure Verified" : p.verified === "pending" ? "Verification pending" : "Not yet verified") + "</h1>" +
+        "<div><h1 class=\"h-page\">" + (verified ? "StaySho Verified" : p.verified === "pending" ? "Verification pending" : "Not yet verified") + "</h1>" +
         '<p class="small mt-6">' + S.esc(p.name) + " · Last verified: " + S.longDate(p.lastVerified) + "</p>" +
         '<p class="small"><b>' + p.passedChecks + "/6 checks passed</b></p></div></div>" +
 
@@ -276,7 +276,7 @@
         }).join("") + "</ul></section>" +
 
         '<div class="explain-grid mt-24">' +
-        '<div class="card card--pad"><h3 class="h-card">Who verifies?</h3><p class="small muted mt-6">A StaySure verification officer checks provider identity documents, the physical property and the listed details against the provider\'s records.</p></div>' +
+        '<div class="card card--pad"><h3 class="h-card">Who verifies?</h3><p class="small muted mt-6">A StaySho verification officer checks provider identity documents, the physical property and the listed details against the provider\'s records.</p></div>' +
         '<div class="card card--pad"><h3 class="h-card">How often?</h3><p class="small muted mt-6">Full checks are repeated annually and availability is confirmed monthly. A "last verified" date is always shown so you know how current the information is.</p></div>' +
         '<div class="card card--pad"><h3 class="h-card">Something wrong?</h3><p class="small muted mt-6">Report a concern and our team will re-check the listing. Verified status is removed while a report is investigated.</p></div>' +
         "</div>" +
@@ -723,13 +723,13 @@
       title: "Recommendations",
       html: '<div class="wrap">' + S.backRow("Back to search", "#/search") +
         '<h1 class="h-page">Recommended for you</h1>' +
-        '<p class="sub mt-6">Based on the preferences you gave us. Every score is a StaySure match score, not an official rating.</p>' +
+        '<p class="sub mt-6">Based on the preferences you gave us. Every score is a StaySho match score, not an official rating.</p>' +
         '<div class="based-chips mt-18">' + chips.map(function (c) {
           return '<span class="chip chip--readonly">' + S.icon(c.icon, 14) + S.esc(c.label) + "</span>";
         }).join("") +
         '<a class="btn btn--quiet" href="#/onboarding">Edit preferences</a></div>' +
         '<div class="rec-cards mt-24">' + cards + "</div>" +
-        '<div class="mt-32">' + S.note("The percentage is a StaySure prototype match score based on your budget, priorities, funding status and the listing's verification state. It is decision support — not an objective or official rating of the property.", null, "info") + "</div>" +
+        '<div class="mt-32">' + S.note("The percentage is a StaySho prototype match score based on your budget, priorities, funding status and the listing's verification state. It is decision support — not an objective or official rating of the property.", null, "info") + "</div>" +
         "</div>"
     };
   }

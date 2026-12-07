@@ -1,21 +1,19 @@
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { getPropertyById } from '../services/propertyService';
-import { submitApplication, uploadStudentDoc } from '../services/applicationService';
 import { Property } from '../types';
 import { useAuth } from '../context/AuthContext';
 import { formatRand } from '../data/matchScore';
 import { CustomSelect } from '../components/CustomSelect';
-import { ArrowLeft, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { openApplyComingSoon } from '../components/ApplyComingSoonSheet';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 
 export const Apply: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const navigate = useNavigate();
-  const { user, profile } = useAuth();
+  const { profile } = useAuth();
 
   const [property, setProperty] = useState<Property | null>(null);
   const [loading, setLoading] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
   // Form fields
@@ -26,6 +24,10 @@ export const Apply: React.FC = () => {
   const [idFile, setIdFile] = useState<File | null>(null);
   const [regFile, setRegFile] = useState<File | null>(null);
   const [consent, setConsent] = useState(false);
+
+  // Keep file inputs tracked for future upload wiring
+  void idFile;
+  void regFile;
 
   useEffect(() => {
     if (id) {
@@ -63,47 +65,10 @@ export const Apply: React.FC = () => {
     );
   }
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!consent) {
-      setError("Please agree to the POPIA data processing terms before submitting.");
-      return;
-    }
-
-    setSubmitting(true);
     setError('');
-
-    try {
-      const studentId = user ? user.uid : "guest_" + Date.now();
-      let idUrl = '';
-      let regUrl = '';
-
-      // Upload documents if selected
-      if (idFile) {
-        idUrl = await uploadStudentDoc(studentId, 'id_copy', idFile);
-      }
-      if (regFile) {
-        regUrl = await uploadStudentDoc(studentId, 'proof_of_reg', regFile);
-      }
-
-      // Submit application record to Firestore
-      const created = await submitApplication({
-        propertyId: property.id,
-        propertyName: property.name,
-        studentId: studentId,
-        studentName: studentName || "Student",
-        documents: {
-          idCopy: idUrl,
-          proofOfReg: regUrl
-        },
-        notes: `Course: ${course}, Student No: ${studentNumber}, Funding: ${fundingType}`
-      });
-
-      navigate(`/applications?submitted=${created.ref}`);
-    } catch (err: any) {
-      setError("We couldn't submit your application at the moment. Please try again shortly.");
-      setSubmitting(false);
-    }
+    openApplyComingSoon(property.name);
   };
 
   return (
@@ -251,7 +216,7 @@ export const Apply: React.FC = () => {
                                 style={{ marginTop: '2px' }}
                               />
                               <span>
-                                I consent to StaySure processing my personal information and transmitting my application documents to the verified accommodation provider in accordance with the <b>Protection of Personal Information Act (POPIA)</b>.
+                                I consent to StaySho processing my personal information and transmitting my application documents to the verified accommodation provider in accordance with the <b>Protection of Personal Information Act (POPIA)</b>.
                               </span>
                             </label>
                         </div>
@@ -263,10 +228,9 @@ export const Apply: React.FC = () => {
                                 <button
                                   type="submit"
                                   className="btn btn--green"
-                                  disabled={submitting}
                                   style={{ minWidth: '180px', justifyContent: 'center' }}
                                 >
-                                  {submitting ? "Uploading Documents..." : "Submit Application →"}
+                                  Submit Application →
                                 </button>
                             </div>
                           </form>

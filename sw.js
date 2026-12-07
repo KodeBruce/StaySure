@@ -1,4 +1,4 @@
-const CACHE_NAME = 'staysure-static-v7';
+const CACHE_NAME = 'staysho-static-v1';
 const PRECACHE_URLS = [
   '/', '/index.html', '/manifest.webmanifest',
   '/css/base.css', '/css/screens.css', '/css/leaflet.css', '/css/install-prompt.css',
@@ -20,7 +20,7 @@ self.addEventListener('install', function (event) {
 self.addEventListener('activate', function (event) {
   event.waitUntil(caches.keys().then(function (names) {
     return Promise.all(names.filter(function (name) {
-      return name.startsWith('staysure-static-') && name !== CACHE_NAME;
+      return (name.startsWith('staysho-static-') || name.startsWith('staysure-static-')) && name !== CACHE_NAME;
     }).map(function (name) { return caches.delete(name); }));
   }).then(function () { return self.clients.claim(); }));
 });

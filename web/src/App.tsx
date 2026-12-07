@@ -5,6 +5,7 @@ import { CompareProvider } from './context/CompareContext';
 import { Navbar } from './components/Navbar';
 import { CompareTray } from './components/CompareTray';
 import { TabWalkthrough } from './components/TabWalkthrough';
+import { ApplyComingSoonSheet } from './components/ApplyComingSoonSheet';
 import { Analytics } from '@vercel/analytics/react';
 import { Landing } from './pages/Landing';
 import { Search } from './pages/Search';
@@ -51,15 +52,16 @@ const AppContent: React.FC = () => {
 
             <CompareTray />
             <TabWalkthrough />
+            <ApplyComingSoonSheet />
             <Analytics />
 
             {!isMapSearch && <footer style={{ background: '#fff', borderTop: '1px solid var(--line)', padding: '32px 0', marginTop: '64px' }}>
               <div className="wrap tc" style={{ maxWidth: '1160px', margin: '0 auto', padding: '0 24px' }}>
                 <p className="tiny muted" style={{ maxWidth: '640px', margin: '0 auto', lineHeight: 1.6 }}>
-                  StaySure is an independent decision-support platform for student accommodation. We are not officially affiliated with the University of the Witwatersrand (Wits) or the National Student Financial Aid Scheme (NSFAS). Funding indicators and match scores are indicative calculations.
+                  StaySho is an independent decision-support platform for student accommodation. We are not officially affiliated with the University of the Witwatersrand (Wits) or the National Student Financial Aid Scheme (NSFAS). Funding indicators and match scores are indicative calculations.
                 </p>
                 <div className="tiny muted mt-12" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '12px', flexWrap: 'wrap' }}>
-                  <span>© 2026 StaySure. All rights reserved.</span>
+                  <span>© 2026 StaySho. All rights reserved.</span>
                   <span>·</span>
                   <button
                     type="button"

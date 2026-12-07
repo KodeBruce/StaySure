@@ -31,7 +31,7 @@ export const TourDemo: React.FC = () => {
 
   return <div className="wrap capture-page tour-demo-page">
     <Link to="/provider/tours" className="tiny tour-back">← Back to Create 3D tour</Link>
-    <div className="demo-title-row"><div><h1>Try the 3D tour flow</h1><p>See how StaySure handles the existing sample listing images.</p></div><span className="pill pill--amber">Sample images · no 3D reconstruction</span></div>
+    <div className="demo-title-row"><div><h1>Try the 3D tour flow</h1><p>See how StaySho handles the existing sample listing images.</p></div><span className="pill pill--amber">Sample images · no 3D reconstruction</span></div>
     <div className="demo-stepper" aria-label="Demo progress">
       {steps.map((label, index) => <span key={label} className={step === index ? 'is-current' : step > index ? 'is-done' : ''}>{index + 1}. {label}</span>)}
     </div>
@@ -54,7 +54,7 @@ export const TourDemo: React.FC = () => {
       <h2>3. Reviewer sees the source images</h2>
       <p>Use the arrows or thumbnails to inspect what was supplied. This is an image viewer, not a 3D scene; there is no generated scene to approve.</p>
       <SourceImageViewer />
-      <p className="demo-warning">StaySure would request a new capture of one room. The review and publish controls become available only after a real processing job produces a scene.</p>
+      <p className="demo-warning">StaySho would request a new capture of one room. The review and publish controls become available only after a real processing job produces a scene.</p>
       <button type="button" className="btn btn--navy" onClick={() => setStep(3)}>See the student listing →</button>
     </section>}
 
@@ -62,7 +62,7 @@ export const TourDemo: React.FC = () => {
       <h2>4. Student sees listing photos only</h2>
       <div className="row row--wrap" style={{ gap: 10, marginBottom: 16 }}><b>{sample.name}</b><span className="muted">R{sample.price.toLocaleString('en-ZA')}/month</span><span className="pill pill--amber">3D tour unavailable</span></div>
       <SourceImageViewer />
-      <p>Once a real capture has been reconstructed and approved, StaySure can replace this photo-only experience with the generated tour and show a 3D tour badge.</p>
+      <p>Once a real capture has been reconstructed and approved, StaySho can replace this photo-only experience with the generated tour and show a 3D tour badge.</p>
       <div className="row row--wrap demo-actions"><button type="button" className="btn btn--ghost" onClick={() => setStep(0)}>Restart demo</button><Link className="btn btn--navy" to={`/detail/${sample.id}`}>View actual listing</Link></div>
     </section>}
   </div>;

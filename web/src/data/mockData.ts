@@ -6,7 +6,7 @@ export const CHECK_DEFS = [
   { key: "location", title: "Location verified", note: "Physical address confirmed on site and distance to Wits measured." },
   { key: "accreditation", title: "Accreditation / funding status displayed", note: "Accreditation and funding compatibility recorded as reported, shown as indicative." },
   { key: "availability", title: "Availability recently confirmed", note: "Provider confirmed available beds within the last 30 days." },
-  { key: "images", title: "Images and property information reviewed", note: "Listing photos reviewed by the StaySure team for accuracy and recency." }
+  { key: "images", title: "Images and property information reviewed", note: "Listing photos reviewed by the StaySho team for accuracy and recency." }
 ];
 
 export const FACILITIES = [

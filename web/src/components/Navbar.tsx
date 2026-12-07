@@ -16,7 +16,7 @@ export const Navbar: React.FC = () => {
     <>
       <header className="topnav" id="topnav">
         <div className="wrap topnav-inner">
-          <Link to="/" className="logo brand" aria-label="StaySure home">
+          <Link to="/" className="logo brand" aria-label="StaySho home">
             <svg width="38" height="38" viewBox="0 0 100 100" fill="none" aria-hidden="true">
               <rect width="100" height="100" rx="24" fill="#13234f" />
               <path d="M 25 47 L 50 24 L 75 47 M 33 46 V 70 H 67 V 46"
@@ -24,7 +24,7 @@ export const Navbar: React.FC = () => {
               <path d="M 35 70.5 L 48.5 78.5 L 68 61.5"
                 stroke="#249f60" strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
-            <span className="brand-word">Stay<em>Sure</em></span>
+            <span className="brand-word">Stay<em>Sho</em></span>
           </Link>
 
           <nav className="desktop-links" aria-label="Primary navigation">

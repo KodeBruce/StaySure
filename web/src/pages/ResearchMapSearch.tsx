@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type FormEvent, type TouchEvent } from 'react';
 import { wrapCarouselPosition } from '../data/carouselLoop';
 import { createPortal } from 'react-dom';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import { openApplyComingSoon } from '../components/ApplyComingSoonSheet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import {
@@ -174,7 +175,7 @@ export function MapPropertySheet({ item, match, onExited, saved, compared, image
         <div className="map-detail-actions">
           <button type="button" onClick={() => saved.toggle(item.id)} aria-pressed={isSaved}><Heart size={16} fill={isSaved ? 'currentColor' : 'none'} /> {isSaved ? 'Saved' : 'Save'}</button>
           <button type="button" onClick={() => compared.toggle(item.id)} disabled={!isCompared && compared.ids.length >= 3} aria-pressed={isCompared}><Plus size={16} /> {isCompared ? 'Comparing' : 'Compare'}</button>
-          <Link to={`/apply/${item.id}`} className="map-detail-apply">Apply now →</Link>
+          <button type="button" className="map-detail-apply" onClick={() => openApplyComingSoon(item.name)}>Apply now →</button>
         </div>
         <button ref={closeRef} type="button" className="map-detail-close" onClick={dismiss} aria-label="Close property preview"><X size={19} /></button>
       </div>

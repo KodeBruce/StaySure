@@ -30,12 +30,12 @@
     const steps = [
       { n: "01", icon: "search", title: "Search", text: "Filter by budget, distance, facilities and accommodation type to find places that actually fit your life." },
       { n: "02", icon: "compare", title: "Compare", text: "Put up to three options side by side and see where they genuinely differ — not just on rent." },
-      { n: "03", icon: "shield", title: "Verify", text: "See what StaySure checked, when, and what is still unconfirmed before you sign anything." },
+      { n: "03", icon: "shield", title: "Verify", text: "See what StaySho checked, when, and what is still unconfirmed before you sign anything." },
       { n: "04", icon: "file", title: "Apply", text: "Submit one application, upload your documents once, and track every status change." }
     ];
 
     const trust = [
-      { icon: "shield", title: "Verified Listings", sub: "Checked by the StaySure team" },
+      { icon: "shield", title: "Verified Listings", sub: "Checked by the StaySho team" },
       { icon: "wallet", title: "Budget-Friendly Options", sub: "Total monthly cost, not just rent" },
       { icon: "user", title: "Student-Focused Search", sub: "Built around how students decide" }
     ];
@@ -66,7 +66,7 @@
 
         '<section class="how-sec">' +
         '<div class="wrap">' +
-        '<p class="eyebrow">How StaySure works</p>' +
+        '<p class="eyebrow">How StaySho works</p>' +
         '<h2 class="h-section">From search to signed, with confidence.</h2>' +
         '<div class="how-grid">' + steps.map(function (s) {
           return '<article class="how-card"><span class="how-num">' + s.n + "</span>" +
@@ -92,8 +92,8 @@
         '<div><b>Providers</b><a href="#/provider">Provider dashboard</a><a href="#/providerVerify">Verification</a></div>' +
         '<div><b>Account</b><a href="#/dashboard">Dashboard</a><a href="#/profile">Profile</a></div>' +
         "</div></div>" +
-        '<div class="foot-note">' + S.note("<b>Prototype notice.</b> All property data, reviews, verification dates and match scores on this site are fictional demo data. StaySure is not affiliated with the University of the Witwatersrand or NSFAS. Funding compatibility is indicative and is not official NSFAS approval. Match scores are StaySure decision-support scores, not official ratings.", "amber", "alert") + "</div>" +
-        '<p class="foot-copy">© 2026 StaySure · Johannesburg, South Africa · POPIA-aware demo build</p>' +
+        '<div class="foot-note">' + S.note("<b>Prototype notice.</b> All property data, reviews, verification dates and match scores on this site are fictional demo data. StaySho is not affiliated with the University of the Witwatersrand or NSFAS. Funding compatibility is indicative and is not official NSFAS approval. Match scores are StaySho decision-support scores, not official ratings.", "amber", "alert") + "</div>" +
+        '<p class="foot-copy">© 2026 StaySho · Johannesburg, South Africa · POPIA-aware demo build</p>' +
         "</div></footer>"
     };
   }
@@ -163,7 +163,7 @@
       body = '<h1 class="h-section mb-16">How will you fund your stay?</h1>' +
         '<p class="sub mb-24">We use this to flag listings that state funding compatibility. It is always shown as indicative.</p>' +
         '<div class="stack gap-10">' + optSet(D.FUNDING, draft.funding, false, "funding") + "</div>" +
-        '<div class="mt-18">' + S.note("Funding compatibility is reported by providers and checked by StaySure, but it is <b>not</b> official NSFAS approval.", "amber", "alert") + "</div>";
+        '<div class="mt-18">' + S.note("Funding compatibility is reported by providers and checked by StaySho, but it is <b>not</b> official NSFAS approval.", "amber", "alert") + "</div>";
     } else {
       body = '<h1 class="h-section mb-16">What matters most to you?</h1>' +
         '<p class="sub mb-24">Choose as many as you like. These priorities shape your match score and recommendations.</p>' +

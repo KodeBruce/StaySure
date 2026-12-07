@@ -228,8 +228,8 @@
   }
 
   function brandLink(route) {
-    return '<a class="brand" href="#' + (route || "/landing") + '" aria-label="StaySure home">' +
-      logoMark(32) + '<span class="brand-word">Stay<em>Sure</em></span></a>';
+    return '<a class="brand" href="#' + (route || "/landing") + '" aria-label="StaySho home">' +
+      logoMark(32) + '<span class="brand-word">Stay<em>Sho</em></span></a>';
   }
 
   /* ======================================================================
@@ -553,7 +553,7 @@
     const root = document.getElementById("view");
     const out = screen ? screen(r.id) : null;
     if (!out) { root.innerHTML = ""; return; }
-    document.title = (out.title ? out.title + " · " : "") + "StaySure";
+    document.title = (out.title ? out.title + " · " : "") + "StaySho";
     root.innerHTML = '<div class="screen">' + out.html + "</div>";
     window.scrollTo(0, 0);
     // Keep navigation available even if an optional screen widget fails to mount.

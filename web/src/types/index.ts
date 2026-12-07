@@ -18,7 +18,7 @@ export interface ReviewItem {
 }
 
 export interface PropertyTour {
-  // Tours become visible to students only after a StaySure review.
+  // Tours become visible to students only after a StaySho review.
   status: 'processing' | 'review' | 'published';
   capturedAt: string; // ISO date of the real property capture
   spaces: string[]; // Areas actually shown in the capture

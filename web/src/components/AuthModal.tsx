@@ -112,7 +112,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
         className="card card--pad"
         role="dialog"
         aria-modal="true"
-        aria-label={isSignUp ? 'Create a StaySure account' : 'Sign in to StaySure'}
+        aria-label={isSignUp ? 'Create a StaySho account' : 'Sign in to StaySho'}
         style={{ width: '100%', maxWidth: '420px', background: '#fff', position: 'relative' }}
         onClick={e => e.stopPropagation()}
       >
@@ -125,7 +125,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ onClose }) => {
         </button>
 
         <h2 style={{ fontSize: '22px', fontWeight: 800, color: 'var(--navy)', marginBottom: '8px' }}>
-          {isSignUp ? "Create a StaySure Account" : "Sign In to StaySure"}
+          {isSignUp ? "Create a StaySho Account" : "Sign In to StaySho"}
         </h2>
         <p className="tiny muted" style={{ marginBottom: '20px' }}>
           {isSignUp ? "Save favourites, track applications and get personalised matches." : "Welcome back to your accommodation hub."}

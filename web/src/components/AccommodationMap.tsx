@@ -29,19 +29,19 @@ export function AccommodationMap({ properties, center, userPosition, accuracyMet
     if (!container.current) return;
     const instance = L.map(container.current, { scrollWheelZoom: false, zoomControl: false }).setView(center, userPosition ? 13 : 12);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-        maxZoom: 19
-      }).addTo(instance);
-      L.control.zoom({ position: 'bottomright' }).addTo(instance);
-      const group = L.layerGroup().addTo(instance);
-      const reportBounds = () => {
-        const bounds = instance.getBounds();
-        onViewChangeRef.current({ south: bounds.getSouth(), west: bounds.getWest(), north: bounds.getNorth(), east: bounds.getEast() });
-      };
-      instance.on('dragend zoomend', reportBounds);
-      map.current = instance;
-      markers.current = group;
-      return() => { instance.remove(); map.current = null; markers.current = null; };
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+      maxZoom: 19
+    }).addTo(instance);
+    L.control.zoom({ position: 'bottomright' }).addTo(instance);
+    const group = L.layerGroup().addTo(instance);
+    const reportBounds = () => {
+      const bounds = instance.getBounds();
+      onViewChangeRef.current({ south: bounds.getSouth(), west: bounds.getWest(), north: bounds.getNorth(), east: bounds.getEast() });
+    };
+    instance.on('dragend zoomend', reportBounds);
+    map.current = instance;
+    markers.current = group;
+    return () => { instance.remove(); map.current = null; markers.current = null; };
   }, []);
 
   useEffect(() => { map.current?.setView(center, userPosition ? 13 : 12); }, [center[0], center[1], userPosition]);

@@ -26,7 +26,7 @@ export const ReviewTour: React.FC = () => {
     }).catch(() => setMessage('Could not load this tour.'));
   }, [id, user, role]);
 
-  if (!user || role !== 'admin') return <div className="wrap card card--pad mt-32">StaySure reviewer access required.</div>;
+  if (!user || role !== 'admin') return <div className="wrap card card--pad mt-32">StaySho reviewer access required.</div>;
   if (!job) return <div className="wrap card card--pad mt-32">{message || 'Loading review...'}</div>;
 
   return <div className="wrap tour-page">
@@ -34,7 +34,7 @@ export const ReviewTour: React.FC = () => {
     <h1>Review 3D tour · {job.propertyId}</h1>
     <p>Captured {job.captureDate}. Spaces claimed: {job.spaces.join(', ')}.</p>
     <div className="tour-frame-wrap">{viewerUrl
-      ? <iframe className="tour-frame" src={viewerUrl} title="3D scene awaiting StaySure review" allowFullScreen />
+      ? <iframe className="tour-frame" src={viewerUrl} title="3D scene awaiting StaySho review" allowFullScreen />
       : <p className="tour-frame-message">Loading scene…</p>}</div>
     <div className="card card--pad" style={{ marginTop: 18 }}>
       <label className="capture-consent"><input type="checkbox" checked={checked} onChange={event => setChecked(event.target.checked)} /> I inspected the full tour, confirmed it matches the actual listed unit and named spaces, and found no people or private information.</label>

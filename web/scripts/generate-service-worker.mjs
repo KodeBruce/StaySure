@@ -27,7 +27,7 @@ for (const file of files) {
   urls.push(url);
 }
 
-const cacheName = `staysure-shell-${hash.digest('hex').slice(0, 12)}`;
+const cacheName = `staysho-shell-${hash.digest('hex').slice(0, 12)}`;
 const serviceWorker = `const CACHE_NAME = ${JSON.stringify(cacheName)};
 const PRECACHE_URLS = ${JSON.stringify(urls)};
 
@@ -39,7 +39,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter((name) => name.startsWith('staysure-shell-') && name !== CACHE_NAME).map((name) => caches.delete(name)));
+    await Promise.all(names.filter((name) => (name.startsWith('staysho-shell-') || name.startsWith('staysure-shell-')) && name !== CACHE_NAME).map((name) => caches.delete(name)));
     await self.clients.claim();
   })());
 });
