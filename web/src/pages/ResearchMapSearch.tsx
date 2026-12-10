@@ -52,7 +52,7 @@ import { getPropertyReviews } from '../data/propertyReviews';
 import { readLocalReviewComments, saveLocalReviewComments, type LocalReviewComment } from '../data/localReviewComments';
 import { AREA_CENTRES, distanceKm, withinBounds, UNIVERSITIES, isNearUniversity, getPropertyUniversities, type Coordinates, type MapBounds } from '../data/mapLocations';
 import { useNearbyLocation } from '../data/useNearbyLocation';
-import { compareResidenceDistance, nearbyLocationMessage, residenceDistanceLabel } from '../data/nearbyLocation';
+import { compareResidenceDistance, residenceDistanceLabel } from '../data/nearbyLocation';
 import './airbnb-home.css';
 import '../components/StudentReviews.css';
 import './research-map-search.css';
@@ -471,7 +471,6 @@ export function ResearchMapSearch() {
   const location = useNearbyLocation(selectedUniversity !== 'all' || Boolean(area || region));
   const { position: userPosition, nearby, locating } = location;
   const [radiusKm, setRadiusKm] = useState(0);
-  const locationMessage = nearby ? '' : nearbyLocationMessage(location);
   const railRef = useRef<HTMLDivElement>(null);
   const railPinScroll = useRef(false);
   const railTouching = useRef(false);
@@ -872,7 +871,6 @@ export function ResearchMapSearch() {
     </div>}
     {pendingBounds && <button type="button" className="map-area-action" onClick={() => { location.browseAnywhere(); setMapBounds(pendingBounds); setPendingBounds(null); }}>Search this area</button>}
     {mapBounds && <button type="button" className="map-area-clear" onClick={() => { setMapBounds(null); setPendingBounds(null); }}>Clear map area</button>}
-    {locationMessage && <p className="map-location-toast" role="status">{locationMessage}</p>}
 
     <div id="research-map-carousel" className={`map-card-rail${railHidden ? ' is-hidden' : ''}`} ref={railRef} onScroll={onRailScroll} onScrollEnd={onRailScrollEnd}
       onTouchStart={trackRailTouch} onTouchEnd={trackRailTouch} onTouchCancel={trackRailTouch}

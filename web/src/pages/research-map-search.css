@@ -591,21 +591,6 @@
   color: var(--navy);
 }
 
-.research-map-search .map-location-toast {
-  position: absolute;
-  z-index: 600;
-  top: 250px;
-  left: 16px;
-  max-width: min(320px, calc(100% - 32px));
-  padding: 9px 13px;
-  border-radius: 12px;
-  background: #fff;
-  box-shadow: var(--shadow);
-  color: var(--navy);
-  font-size: 12px;
-  font-weight: 700;
-}
-
 .research-map-search .map-card-rail {
   --rail-card-width: min(320px, 88vw);
   --rail-edge: 20px;
